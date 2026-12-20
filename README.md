@@ -1,6 +1,6 @@
 # k-error-catalog
 
-K0077 · 错误文案目录 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0077 · 错误文案目录 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 多语言错误文案目录，支持 en(0)/zh(1)/ja(2) 区域注册与查询，目标语言缺失时确定性回退至 en(0)，拒绝非法区域或未知错误码。
 
@@ -11,7 +11,7 @@ K0077 · 错误文案目录 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import error_catalog;`：
 
 ```sh
-k add kense-labs/k-error-catalog --version "^0.1.0"
+k add kense-labs/k-error-catalog --version "^0.1.1"
 k lock
 k audit
 ```
