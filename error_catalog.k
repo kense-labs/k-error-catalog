@@ -1,6 +1,6 @@
 namespace error_catalog;
 import std;
-import .internal.core;
+import .internal.error_catalog_core;
 
 struct Catalog {
     count:   i64     = 0,
@@ -19,7 +19,7 @@ fn register_entry(cat: Catalog&, code: i64, locale: i64, msg_id: i64) -> i64 {
     if code <= 0 || locale < 0 || locale > 2 || msg_id < 0 || cat.count >= 32 {
         return 1;
     }
-    let ex = core::lookup_exact(cat.codes, cat.locales, cat.count, code, locale);
+    let ex = error_catalog_core::lookup_exact(cat.codes, cat.locales, cat.count, code, locale);
     if ex >= 0 {
         cat.msg_ids[ex] = msg_id;
         return 0;
@@ -38,13 +38,13 @@ fn translate_code(cat: Catalog&, code: i64, locale: i64, msg_id: i64&, used_fall
     if locale < 0 || locale > 2 {
         return 1;
     }
-    let direct = core::lookup_exact(cat.codes, cat.locales, cat.count, code, locale);
+    let direct = error_catalog_core::lookup_exact(cat.codes, cat.locales, cat.count, code, locale);
     if direct >= 0 {
         msg_id = cat.msg_ids[direct];
         return 0;
     }
     if locale != 0 {
-        let fb = core::lookup_exact(cat.codes, cat.locales, cat.count, code, 0);
+        let fb = error_catalog_core::lookup_exact(cat.codes, cat.locales, cat.count, code, 0);
         if fb >= 0 {
             msg_id = cat.msg_ids[fb];
             used_fallback = true;
