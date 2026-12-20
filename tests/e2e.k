@@ -21,5 +21,9 @@ fn main() {
     // 03: update existing locale entry cleanly
     assert(error_catalog::register_entry(cat, 100, 1, 1099) == 0);
     assert(error_catalog::translate_code(cat, 100, 1, mid, fb) == 0 && mid == 1099 && !fb);
+
+    // 04: invalid register_entry rejected & ok diagnostic
+    assert(error_catalog::register_entry(cat, 0, 0, 1) == 1);
+    assert(error_catalog::catalog_diagnostic(0) == "ok");
     print("E2E OK");
 }
