@@ -33,4 +33,9 @@ fn main() {
             k += 1;
         }
     }
+    let has = error_catalog::has_entry(cat, 100, 1) && error_catalog::count_locales_for_code(cat, 100) == 2;
+    let rem = error_catalog::remove_entry(cat, 100, 1);
+    let after_rem = !error_catalog::has_entry(cat, 100, 1) && error_catalog::count_locales_for_code(cat, 100) == 1;
+    error_catalog::clear_catalog(cat);
+    law(k, true, rem, has && after_rem && cat.count == 0);
 }

@@ -2,6 +2,11 @@
 
 All notable changes to `k-error-catalog` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.2.0] - 2026-12-21
+
+### Added
+- `clear_catalog`, `has_entry`, `remove_entry`, and `count_locales_for_code` for catalog entry lifecycle and locale coverage queries.
+
 ## [0.1.3] - 2026-12-21
 
 ### Performance & Verification

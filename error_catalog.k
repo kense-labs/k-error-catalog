@@ -31,25 +31,64 @@ inline fn register_entry(cat: Catalog&, code: i64, locale: i64, msg_id: i64) -> 
     return 0;
 }
 
+inline fn clear_catalog(cat: Catalog&) {
+    cat.count = 0;
+}
+
+inline fn has_entry(cat: const Catalog&, code: i64, locale: i64) -> bool {
+    for i in cat.count {
+        if cat.codes[(i) & 31] == code && cat.locales[(i) & 31] == locale {
+            return true;
+        }
+    }
+    return false;
+}
+
+inline fn remove_entry(cat: Catalog&, code: i64, locale: i64) -> bool {
+    for i in cat.count {
+        if cat.codes[(i) & 31] == code && cat.locales[(i) & 31] == locale {
+            let last = cat.count - 1;
+            cat.codes[(i) & 31] = cat.codes[(last) & 31];
+            cat.locales[(i) & 31] = cat.locales[(last) & 31];
+            cat.msg_ids[(i) & 31] = cat.msg_ids[(last) & 31];
+            cat.count = last;
+            return true;
+        }
+    }
+    return false;
+}
+
+inline fn count_locales_for_code(cat: const Catalog&, code: i64) -> i64 {
+    var n: i64 = 0;
+    for i in cat.count {
+        if cat.codes[(i) & 31] == code { n += 1; }
+    }
+    return n;
+}
+
 inline fn translate_code(cat: Catalog&, code: i64, locale: i64, msg_id: i64&, used_fallback: bool&) -> i64 {
     msg_id = -1;
     used_fallback = false;
-    if code <= 0 { return 1; }
-    if locale < 0 || locale > 2 {
+    if code <= 0 || locale < 0 || locale > 2 {
         return 1;
     }
-    let direct = error_catalog_core::lookup_exact(cat.codes, cat.locales, cat.count, code, locale);
-    if direct >= 0 {
-        msg_id = cat.msg_ids[(direct) & 31];
-        return 0;
-    }
-    if locale != 0 {
-        let fb = error_catalog_core::lookup_exact(cat.codes, cat.locales, cat.count, code, 0);
-        if fb >= 0 {
-            msg_id = cat.msg_ids[(fb) & 31];
-            used_fallback = true;
-            return 0;
+    var fb_idx: i64 = -1;
+    for i in cat.count {
+        if cat.codes[(i) & 31] == code {
+            let loc = cat.locales[(i) & 31];
+            if loc == locale {
+                msg_id = cat.msg_ids[(i) & 31];
+                return 0;
+            }
+            if loc == 0 {
+                fb_idx = i;
+            }
         }
+    }
+    if fb_idx >= 0 {
+        msg_id = cat.msg_ids[(fb_idx) & 31];
+        used_fallback = true;
+        return 0;
     }
     return 2;
 }

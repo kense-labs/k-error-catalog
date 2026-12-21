@@ -25,5 +25,11 @@ fn main() {
     // 04: invalid register_entry rejected & ok diagnostic
     assert(error_catalog::register_entry(cat, 0, 0, 1) == 1);
     assert(error_catalog::catalog_diagnostic(0) == "ok");
+    // 05: has_entry, count_locales_for_code, remove_entry, clear_catalog
+    assert(error_catalog::has_entry(cat, 100, 1) && !error_catalog::has_entry(cat, 100, 2));
+    assert(error_catalog::count_locales_for_code(cat, 100) == 2 && error_catalog::count_locales_for_code(cat, 200) == 1);
+    assert(error_catalog::remove_entry(cat, 100, 1) && !error_catalog::has_entry(cat, 100, 1) && !error_catalog::remove_entry(cat, 100, 1));
+    error_catalog::clear_catalog(cat);
+    assert(cat.count == 0 && error_catalog::count_locales_for_code(cat, 100) == 0);
     print("E2E OK");
 }

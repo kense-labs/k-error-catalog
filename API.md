@@ -3,8 +3,13 @@
 建议导入名为 `error_catalog`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-translate_code(input, options) -> Result
-catalog_diagnostic(error) -> Diagnostic
+register_entry(cat, code, locale, msg_id) -> i64
+translate_code(cat, code, locale, msg_id, used_fallback) -> i64
+has_entry(cat, code, locale) -> bool
+remove_entry(cat, code, locale) -> bool
+count_locales_for_code(cat, code) -> i64
+clear_catalog(cat)
+catalog_diagnostic(rc) -> const u8[:]
 ```
 
 | 契约 | 含义 |
