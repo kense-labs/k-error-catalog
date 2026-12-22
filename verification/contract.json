@@ -2,7 +2,14 @@
   "scope": "多语言错误文案目录，支持 en(0)/zh(1)/ja(2) 区域注册与查询，目标语言缺失时确定性回退至 en(0)，拒绝非法区域或未知错误码。",
   "domain": "注册错误码 100(en+zh) 与 200(仅en)，枚举错误码 {100,200,300} 与区域 -1..3，验证精准命中、en 回退与非法区域拒绝。",
   "mutant": [
-    "if locale < 0 || locale > 2",
-    "if locale < 0 || locale > 3"
-  ]
+    "if code <= 0 || locale < 0 || locale > 2 {",
+    "if code <= 0 || locale < 0 || locale > 3 {"
+  ],
+  "verifiedBounds": {
+    "full": 21,
+    "prefix": 20,
+    "previousFull": 20,
+    "previousSource": "7020be5a7237c284a652b82b3ff3849ad73b1616",
+    "preservedRowsSha256": "3127bf142418d465c26e6794476d4d565aac6ed75e4ab3f74cba78a00e9fc098"
+  }
 }
