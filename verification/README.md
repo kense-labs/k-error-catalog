@@ -1,19 +1,19 @@
 # 有限域契约验证
 
-- 实现提交 `7020be5a7237c284a652b82b3ff3849ad73b1616`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `3162335a2e3770404524facff9d27e7ebb90aa7a`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为多语言错误文案目录，支持 en(0)/zh(1)/ja(2) 区域注册与查询，目标语言缺失时确定性回退至 en(0)，拒绝非法区域或未知错误码。
-- [独立判据及枚举](model.k) 生成 20 个观察值，期望为真的有 6 个，为假的有 14 个。
+- [独立判据及枚举](model.k) 生成 21 个观察值，期望为真的有 7 个，为假的有 14 个。
 - 输入边界为注册错误码 100(en+zh) 与 200(仅en)，枚举错误码 {100,200,300} 与区域 -1..3，验证精准命中、en 回退与非法区域拒绝。
-- 契约文件 SHA-256 为 `d10888e3b856a6d5d10e1410ec19b58294bd918466bbaaefad3b6e38f34ee8fd`。
+- 契约文件 SHA-256 为 `b96c0c063196f9ad3d9463ce7ab8ca0e1d51560c15b4ed668bb28df3e54e1d8c`。
 
 ## 结果
 
 ```text
-states: 39 generated, 20 distinct, 0 left on queue, depth 2
-actions (times enabled): Done=19 Evaluate=19
-VERDICT: PASS
 states: 41 generated, 21 distinct, 0 left on queue, depth 2
 actions (times enabled): Done=20 Evaluate=20
+VERDICT: PASS
+states: 43 generated, 22 distinct, 0 left on queue, depth 2
+actions (times enabled): Done=21 Evaluate=21
 VERDICT: PASS
 ```
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `if locale < 0 || locale > 2` 改为 `if locale < 0 || locale > 3` 后，第 9 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `if code <= 0 || locale < 0 || locale > 2 {` 改为 `if code <= 0 || locale < 0 || locale > 3 {` 后，第 9 号观察值出现反例。预期 0，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
